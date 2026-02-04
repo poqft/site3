@@ -3,12 +3,19 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>демоны/культичты</title>
+    <title>Демоны/Культисты</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
+        /* Основные стили - сохранены оригинальные */
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        html {
+            scroll-behavior: smooth;
         }
         
         body {
@@ -19,90 +26,123 @@
             background-image: url('44.jpg');
             background-size: cover;
             background-attachment: fixed;
+            background-position: center;
+            max-width: 100%;
+            overflow-x: hidden;
         }
         
+        /* Шапка */
         header {
-            background-color: rgba(38, 21, 21, 0.9);
-            padding: 2rem 0;
+            background-color: rgba(38, 21, 21, 0.95);
+            padding: 1.5rem 1rem;
             text-align: center;
             border-bottom: 3px solid #5c2e2e;
             box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+            position: relative;
         }
         
         h1 {
-            font-size: 2.5rem;
+            font-size: 2rem;
             color: #c97a7a;
             text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
-            letter-spacing: 2px;
+            letter-spacing: 1.5px;
         }
         
-        nav {
+        /* Навигация */
+        .nav-container {
             background-color: #5c2e2e;
-            padding: 1rem 0;
+            padding: 0.8rem 0;
             position: sticky;
             top: 0;
             z-index: 100;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
         }
         
         nav ul {
             display: flex;
-            justify-content: center;
+            justify-content: flex-start;
             list-style: none;
-            flex-wrap: wrap;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none;
+            padding: 0 0.5rem;
+            gap: 0.3rem;
+        }
+        
+        nav ul::-webkit-scrollbar {
+            display: none;
         }
         
         nav li {
-            margin: 0 1rem;
+            flex-shrink: 0;
         }
         
         nav a {
             color: #f0d9c7;
             text-decoration: none;
-            font-size: 1.1rem;
-            padding: 0.5rem 1rem;
+            font-size: 0.95rem;
+            padding: 0.6rem 0.8rem;
             border-radius: 4px;
             transition: background-color 0.3s;
+            display: block;
+            white-space: nowrap;
+            font-weight: 500;
         }
         
-        nav a:hover {
+        nav a:hover, nav a:active, nav a.active {
             background-color: #8a3a3a;
         }
         
+        /* Основной контент */
         main {
-            max-width: 1200px;
+            max-width: 100%;
             margin: 0 auto;
-            padding: 2rem;
+            padding: 1.5rem 1rem;
         }
         
         section {
-            margin-bottom: 3rem;
-            padding: 2rem;
-            background-color: rgba(38, 21, 21, 0.8);
+            margin-bottom: 2.5rem;
+            padding: 1.5rem;
+            background-color: rgba(38, 21, 21, 0.85);
             border-radius: 8px;
-            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
             border: 1px solid #5c2e2e;
+            animation: fadeIn 0.5s ease-out;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
         }
         
         h2 {
-            font-size: 2rem;
-            margin-bottom: 1.5rem;
+            font-size: 1.7rem;
+            margin-bottom: 1.2rem;
             color: #c97a7a;
             border-bottom: 2px solid #8a3a3a;
             padding-bottom: 0.5rem;
+            font-variant: small-caps;
         }
         
         h3 {
-            font-size: 1.5rem;
-            margin: 1.5rem 0 1rem;
+            font-size: 1.4rem;
+            margin: 1.2rem 0 0.8rem;
             color: #d9a7a7;
         }
         
+        /* Карточки мест */
         .place-card {
-            margin-bottom: 2rem;
-            padding: 1.5rem;
-            background-color: rgba(56, 31, 31, 0.7);
+            margin-bottom: 1.8rem;
+            padding: 1.2rem;
+            background-color: rgba(56, 31, 31, 0.75);
             border-radius: 6px;
             border-left: 4px solid #8a3a3a;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        
+        .place-card:active {
+            transform: scale(0.995);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
         }
         
         .photo-container {
@@ -124,55 +164,273 @@
             transform: scale(1.02);
         }
         
+        .place-card p {
+            margin-bottom: 0.8rem;
+            text-align: justify;
+        }
+        
+        /* Футер */
         footer {
             background-color: #2e1616;
             color: #d9c7b4;
             text-align: center;
-            padding: 2rem 0;
+            padding: 1.5rem 1rem;
             margin-top: 2rem;
         }
         
+        /* Кнопка "Наверх" */
+        .back-to-top {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            background-color: rgba(92, 46, 46, 0.9);
+            color: #f0d9c7;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            text-decoration: none;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+            z-index: 99;
+            transition: all 0.3s;
+            opacity: 0;
+            visibility: hidden;
+            border: 2px solid #8a3a3a;
+        }
+        
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .back-to-top:active {
+            background-color: #8a3a3a;
+            transform: scale(0.95);
+        }
+        
+        /* Индикатор прогресса */
+        .progress-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: rgba(56, 31, 31, 0.5);
+            z-index: 101;
+        }
+        
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(to right, #8a3a3a, #c97a7a);
+            width: 0%;
+            transition: width 0.3s;
+        }
+        
+        /* Демонические акценты */
+        .demon-icon {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            color: #c97a7a;
+            font-size: 1.5rem;
+            opacity: 0.7;
+        }
+        
+        /* Адаптивность */
         @media (max-width: 768px) {
-            nav ul {
-                flex-direction: column;
-                align-items: center;
-            }
-            
-            nav li {
-                margin: 0.5rem 0;
+            header {
+                padding: 1.2rem 0.8rem;
             }
             
             h1 {
-                font-size: 2rem;
-            }
-            
-            h2 {
                 font-size: 1.7rem;
             }
             
+            .nav-container {
+                padding: 0.6rem 0;
+            }
+            
+            nav a {
+                font-size: 0.9rem;
+                padding: 0.5rem 0.7rem;
+            }
+            
+            main {
+                padding: 1.2rem 0.8rem;
+            }
+            
             section {
-                padding: 1rem;
+                padding: 1.2rem;
+                margin-bottom: 2rem;
+            }
+            
+            h2 {
+                font-size: 1.5rem;
+            }
+            
+            h3 {
+                font-size: 1.3rem;
             }
             
             .place-card {
                 padding: 1rem;
+                margin-bottom: 1.5rem;
+            }
+            
+            .back-to-top {
+                width: 45px;
+                height: 45px;
+                font-size: 1.1rem;
+                bottom: 15px;
+                right: 15px;
+            }
+            
+            .demon-icon {
+                font-size: 1.3rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            header {
+                padding: 1rem 0.6rem;
+            }
+            
+            h1 {
+                font-size: 1.5rem;
+                letter-spacing: 1px;
+            }
+            
+            nav a {
+                font-size: 0.85rem;
+                padding: 0.5rem 0.6rem;
+            }
+            
+            main {
+                padding: 1rem 0.6rem;
+            }
+            
+            section {
+                padding: 1rem;
+                margin-bottom: 1.8rem;
+            }
+            
+            h2 {
+                font-size: 1.4rem;
+                margin-bottom: 1rem;
+            }
+            
+            h3 {
+                font-size: 1.2rem;
+                margin: 1rem 0 0.7rem;
+            }
+            
+            .place-card {
+                padding: 0.8rem;
+                margin-bottom: 1.3rem;
+            }
+            
+            .place-card p {
+                font-size: 0.95rem;
+            }
+            
+            footer {
+                padding: 1.2rem 0.8rem;
+                font-size: 0.9rem;
+            }
+            
+            .back-to-top {
+                width: 40px;
+                height: 40px;
+                font-size: 1rem;
+                bottom: 10px;
+                right: 10px;
+            }
+            
+            .demon-icon {
+                font-size: 1.1rem;
+                top: 8px;
+                left: 8px;
+            }
+        }
+        
+        /* Горизонтальная ориентация на мобильных */
+        @media (orientation: landscape) and (max-height: 500px) {
+            .nav-container {
+                padding: 0.5rem 0;
+            }
+            
+            header {
+                padding: 0.8rem;
+            }
+            
+            main {
+                padding: 0.8rem;
+            }
+            
+            section {
+                padding: 1rem;
+                margin-bottom: 1.5rem;
+            }
+        }
+        
+        /* Улучшения для iOS */
+        input, textarea, button {
+            -webkit-appearance: none;
+            border-radius: 0;
+        }
+        
+        /* Поддержка темной темы системы */
+        @media (prefers-color-scheme: dark) {
+            body {
+                color: #e0d0bd;
+            }
+            
+            section {
+                background-color: rgba(30, 15, 15, 0.9);
+            }
+            
+            .place-card {
+                background-color: rgba(40, 20, 20, 0.8);
+            }
+            
+            h2, h3 {
+                color: #d98a8a;
+            }
+            
+            .place-card p {
+                color: #e0d0bd;
             }
         }
     </style>
 </head>
 <body>
+    <!-- Индикатор прокрутки -->
+    <div class="progress-container">
+        <div class="progress-bar" id="progressBar"></div>
+    </div>
+    
+    <!-- Шапка -->
     <header>
+        <i class="fas fa-skull demon-icon"></i>
         <h1>Демонические творения</h1>
     </header>
     
-    <nav>
-        <ul>
-            <li><a href="#common">Места сбора</a></li>
-            <li><a href="#worship">Места поклонения</a></li>
-        </ul>
-    </nav>
+    <!-- Навигация -->
+    <div class="nav-container">
+        <nav>
+            <ul id="mainNav">
+                <li><a href="#common" class="active">Места сбора</a></li>
+                <li><a href="#worship">Места поклонения</a></li>
+            </ul>
+        </nav>
+    </div>
     
-    <main>
+    <!-- Основной контент -->
+    <main id="content">
+        <!-- Места сбора -->
         <section id="common">
             <h2>Общие места сбора</h2>
             
@@ -212,6 +470,7 @@
             </div>
         </section>
         
+        <!-- Места поклонения -->
         <section id="worship">
             <h2>Места поклонения</h2>
             
@@ -257,7 +516,7 @@
                 </div>
                 <h3>Лилии Наследного Праха (поклонение гордыне)</h3>
                 <p>Здание с широкими ступенями и куполом, будто созданное для того, чтобы восхищать. В этой версии его интерьера бывшая церковь превратилась в театральный дворец поклонения — мраморные колонны отполированы до зеркального блеска, золочёная резьба на карнизах переливается в свете сотен свечей, а вместо привычных икон висят пустые, богатые рамы и портреты, на которых лица приглушённо тревожны или вовсе отсутствуют: взгляд обращён не наружу, а внутрь собравшихся. В центре зала — широкий помост, где возвышается трон из лакированного дерева и позолоты; на его сиденье лежит огромное овальное зеркало с чёрной, как смоль, поверхностью. Оно не отражает пространство привычно: в нём брезжит искажающее, но ласковое сияние, в котором каждый видит идеализированную версию самого себя.</p>
-                <p>Культисты в роскошных, нарочито изысканных одеждах склоняются не перед идолом с рогами и пастью, а перед этим зеркалом — перед собственным возвышенным образом. Их шёпоты — это комплименты, совместные воспоминания о величии, восхваления достижений и обещания не унижаться. В пространстве появляется ощущение, что стены прислушиваются и подхватывают комплименты, возвращая их громче и убедительнее. Свет здесь всегда чуть теплее, чем на улице — он льстит, подчёркивает черты, скрывает недостатки; тени же сглажены так, будто сама архитектура старается представить людей в выгодном свете. А сам «бог» — если его так можно назвать — действует тихо и мастерски: он откликается на хвалу посылом удовольствия, усиливает гордыню, шепчет идеи сравнения и превосходства, постепенно питаясь тем, что люди кладут к его ногам в виде тщеславия. Внешне место блистает и зовёт обратно, но в его блеске таится пустота: самое важное здесь — не истина, а образ того, кем каждый хочет казаться.</p>
+                <p>Культисты в роскошных, нарочито изысканных одеждах склоняются не перед идолом с рогами и пастью, а перед этим зеркалом — перед собственным возвышенным образом. Их шёпоты — это комплименты, совместные воспоминания о величии, восхваления достижений и обещания не унижаться. В пространстве появляется ощущение, что стены прислушиваются и подхватывают комплименты, возвращая их гумче и убедительнее. Свет здесь всегда чуть теплее, чем на улице — он льстит, подчёркивает черты, скрывает недостатки; тени же сглажены так, будто сама архитектура старается представить людей в выгодном свете. А сам «бог» — если его так можно назвать — действует тихо и мастерски: он откликается на хвалу посылом удовольствия, усиливает гордыню, шепчет идеи сравнения и превосходства, постепенно питаясь тем, что люди кладут к его ногам в виде тщеславия. Внешне место блистает и зовёт обратно, но в его блеске таится пустота: самое важное здесь — не истина, а образ того, кем каждый хочет казаться.</p>
             </div>
             
             <div class="place-card">
@@ -281,8 +540,119 @@
         </section>
     </main>
     
+    <!-- Футер -->
     <footer>
         <p>Места сбора и обитания демонов</p>
     </footer>
+    
+    <!-- Кнопка "Наверх" -->
+    <a href="#" class="back-to-top" id="backToTop">
+        <i class="fas fa-chevron-up"></i>
+    </a>
+    
+    <script>
+        // Элементы DOM
+        const progressBar = document.getElementById('progressBar');
+        const backToTop = document.getElementById('backToTop');
+        const navLinks = document.querySelectorAll('nav a');
+        const sections = document.querySelectorAll('section');
+        
+        // Обновление прогресс-бара
+        function updateProgressBar() {
+            const windowHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (window.scrollY / windowHeight) * 100;
+            progressBar.style.width = scrolled + '%';
+        }
+        
+        // Показать/скрыть кнопку "Наверх"
+        function toggleBackToTop() {
+            if (window.scrollY > 500) {
+                backToTop.classList.add('visible');
+            } else {
+                backToTop.classList.remove('visible');
+            }
+        }
+        
+        // Обновление активной ссылки навигации
+        function updateActiveNav() {
+            let current = '';
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 100;
+                const sectionHeight = section.clientHeight;
+                
+                if (window.scrollY >= sectionTop && window.scrollY < sectionTop + sectionHeight) {
+                    current = section.id;
+                }
+            });
+            
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.classList.add('active');
+                    
+                    // Прокручиваем навигацию к активной ссылке на мобильных
+                    if (window.innerWidth < 768) {
+                        link.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+                    }
+                }
+            });
+        }
+        
+        // Обработчик для кнопки "Наверх"
+        backToTop.addEventListener('click', (e) => {
+            e.preventDefault();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+        
+        // Обработчик прокрутки
+        window.addEventListener('scroll', () => {
+            updateProgressBar();
+            toggleBackToTop();
+            updateActiveNav();
+        });
+        
+        // Инициализация
+        document.addEventListener('DOMContentLoaded', () => {
+            updateProgressBar();
+            toggleBackToTop();
+            updateActiveNav();
+            
+            // Плавное появление контента
+            setTimeout(() => {
+                document.body.style.opacity = '1';
+            }, 50);
+        });
+        
+        // Улучшение для мобильных устройств
+        document.addEventListener('touchstart', function() {}, {passive: true});
+        
+        // Предотвращение масштабирования при двойном тапе
+        let lastTouchEnd = 0;
+        document.addEventListener('touchend', function(event) {
+            const now = (new Date()).getTime();
+            if (now - lastTouchEnd <= 300) {
+                event.preventDefault();
+            }
+            lastTouchEnd = now;
+        }, false);
+        
+        // Анимация при нажатии на карточки
+        const placeCards = document.querySelectorAll('.place-card');
+        placeCards.forEach(card => {
+            card.addEventListener('touchstart', function() {
+                this.style.transition = 'transform 0.1s';
+            });
+            
+            card.addEventListener('touchend', function() {
+                this.style.transition = '';
+            });
+        });
+        
+        // Загрузка страницы
+        window.addEventListener('load', () => {
+            document.body.classList.add('loaded');
+        });
+    </script>
 </body>
 </html>
